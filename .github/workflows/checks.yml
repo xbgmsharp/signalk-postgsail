@@ -2,8 +2,12 @@ name: Node.js CI
 
 on:
   push:
+    branches:
+      - main
+      - master
     tags:
       - "*"
+  pull_request:
   schedule:
     # we build monthly at 00:00 on day-of-month 1
     #- cron:  '0 0 1 * *'
@@ -28,4 +32,5 @@ jobs:
       - name: Install and Build
         run: npm install
       #    npm run build:ci
-      #- run: npm test
+      - name: Test
+        run: npm test
